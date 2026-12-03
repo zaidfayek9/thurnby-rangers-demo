@@ -6,7 +6,7 @@ function parts(d){var x=new Date(d+"T12:00:00Z");return{day:x.getUTCDate(),mon:M
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function res(r){var h=r[3]===US,us=h?r[5]:r[6],th=h?r[6]:r[5];return{home:h,us:us,them:th,opp:h?r[4]:r[3],o:us>th?"W":us<th?"L":"D"}}
 function initials(n){return n.split(/\s|&/).filter(Boolean).slice(0,2).map(function(w){return w[0]}).join("").toUpperCase()}
-function crest(name){return name===US?'<div class="badge-s"><img src="assets/badge-256.jpg" alt="" width="46" height="46"></div>':'<div class="badge-s">'+esc(initials(name))+'</div>'}
+function crest(name){return name===US?'<div class="badge-s"><img src="assets/badge-128.webp" alt="" width="46" height="46"></div>':'<div class="badge-s">'+esc(initials(name))+'</div>'}
 var now=new Date();
 var upcoming=D.fixtures.filter(function(f){return dt(f[0],f[1])>now});
 var next=upcoming[0];
@@ -65,3 +65,6 @@ function renderFix(){
 renderNext(document.getElementById("next"));renderLast(document.getElementById("last"));renderStats(document.getElementById("stats"));renderSquad(document.getElementById("squad"));renderFix();
 var f=document.getElementById("cf");if(f)f.addEventListener("submit",function(e){e.preventDefault();document.getElementById("cok").hidden=false;f.reset()});
 })();
+(function(){var c=document.querySelectorAll(".clip");if(!("IntersectionObserver" in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove("pre");io.unobserve(e.target)}})},{threshold:.1});
+c.forEach(function(x){if(x.getBoundingClientRect().top>innerHeight){x.classList.add("pre");io.observe(x)}})})();
